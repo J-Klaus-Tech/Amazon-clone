@@ -1,3 +1,5 @@
+//importing cart from cart file
+import {cart} from '../data/cart.js';
 
 //combining all the strings together
 let productsHTML = '';
