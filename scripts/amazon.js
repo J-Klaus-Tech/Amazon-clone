@@ -1,7 +1,7 @@
 //importing products from products file
 import {products} from '../data/products.js';
 //importing cart from cart file
-import {cart} from '../data/cart.js';
+import {cart, addToCart} from '../data/cart.js';
 
 //combining all the strings together
 let productsHTML = '';
@@ -64,40 +64,29 @@ products.forEach((product) => {
 });
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
-//adding to cart 
+
+
+//function for the inner code: updating cart qtty
+function updateCartQuantity() { 
+//calculating qtty
+    let cartQuantity = 0;//where to store qtty
+
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+    });
+
+    //after calculating, we get the qtty to the page
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+};
+
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     
     const productId = button.dataset.productId;
 
-    //checking if product is already in the array
-    let matchingItem;
+    addToCart(productId);
 
-cart.forEach((item) => {
-  if (productId === item.productId) {
-    matchingItem = item;
-  }
-});
     
-    //if it is, increase qtty by 1 if not, add it
-    if (matchingItem) {
-      matchingItem.quantity += 1;
-    } else {
-      cart.push({
-      productId: productId,
-      quantity: 1
-    });
-    }
-
-    //calculating qtty
-    let cartQuantity = 0;//where to store qtty
-
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-
-    //after calculating, we get the qtty to the page
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-
+    updateCartQuantity();
   });
 });
