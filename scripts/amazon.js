@@ -85,6 +85,15 @@ cart.forEach((item) => {
     });
     }
 
-    console.log(cart);
+    //calculating qtty
+    let cartQuantity = 0;//where to store qtty
+
+    cart.forEach((item) => {
+      cartQuantity += item.quantity;
+    });
+
+    //after calculating, we get the qtty to the page
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
   });
 });
