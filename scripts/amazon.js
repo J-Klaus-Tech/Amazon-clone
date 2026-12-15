@@ -1,3 +1,5 @@
+//importing products from products file
+import {products} from '../data/products.js';
 //importing cart from cart file
 import {cart} from '../data/cart.js';
 
