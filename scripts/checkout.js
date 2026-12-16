@@ -1,6 +1,6 @@
 //save the data in js
 //importing cart from cart.js
-import { cart } from '../data/cart.js';
+import { cart,removeFromCart } from '../data/cart.js';
 //importing products from cart.js
 import { products } from '../data/products.js';
 //importing utils/formatCurrency from money.js
@@ -47,7 +47,7 @@ cart.forEach((cartItem) => {
           <span class="update-quantity-link link-primary">
             Update
           </span>
-          <span class="delete-quantity-link link-primary">
+          <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
             Delete
           </span>
         </div>
@@ -105,5 +105,11 @@ cart.forEach((cartItem) => {
 //displaying the html now on the page
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
-
+//deleting items from checkout/cart and updating our page-CHECK removeFromCart(); in cart.js
+document.querySelectorAll('.js-delete-link').forEach((link) => { 
+  link.addEventListener('click', () => {
+    const productId = link.dataset.productId;
+    removeFromCart(productId);
+  })
+}); 
 

@@ -1,4 +1,4 @@
-export const cart = [{
+export let cart = [{
   productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
   quantity: 2
 }, {
@@ -27,3 +27,21 @@ cart.forEach((cartItem) => {
     });
     }
 };
+
+//function with steps for removing a product from the page
+export function removeFromCart(productId) { 
+  //st.1;create new array
+  const newCart = [];
+//st.2;loop through cart
+  cart.forEach((cartItem) => {
+    //3.;add each product to the new array(newCart), except for this product id(one pressed to be deleted)
+    if (cartItem.productId !== productId) {
+      newCart.push(cartItem);
+    }
+  });
+
+
+  //now taking the updated new cart above and replacing the cart that was there before it. check above(top) them
+cart = newCart;
+};
+
