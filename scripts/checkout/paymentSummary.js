@@ -5,7 +5,7 @@ import {formatCurrency} from "../utils/money.js";
 
 
 export function renderpaymentSummary() {
-  /*A:SAVING THE DATA--Module[we r using or following MVP]*/
+  /*A:SAVING THE DATA--Module[we r using or following MVC]*/
   let productPriceCents = 0;
   let shippingPriceCents = 0;
   
@@ -28,7 +28,7 @@ export function renderpaymentSummary() {
 
 
 
-  /*B:GENERATING THE HTML--View[we r using or following MVP]*/
+  /*B:GENERATING THE HTML--View[we r using or following MVC]*/
   const paymentSummaryHTML = `
   <div class="payment-summary-title">
     Order Summary
@@ -74,8 +74,10 @@ export function renderpaymentSummary() {
   </button>
   `;
 
-  /*C:PUTTING ON THE PAGE--PTNG ON THE PAGE[we r using or following MVP]*/
+  //PUTTING everything generated ON THE PAGE
   document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
+  
+    /*C:Making it interactive[updative]--Controller[we r using or following MVC]*/
 
 };

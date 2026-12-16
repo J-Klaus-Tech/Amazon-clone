@@ -9,8 +9,9 @@ import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
+import { renderpaymentSummary } from './paymentSummary.js';
 
-hello();
+/* hello();
 //get dayjs()
 const today = dayjs();
 
@@ -18,7 +19,7 @@ const today = dayjs();
 const deliveryDate = today.add(7, 'days');//takes two parameters, the no. of time/days and the 'length intended';--> "in a dtring"
 
 //then displaying the date/day/time in an easy-to-read format
-console.log(deliveryDate.format('dddd, MMMM D'));
+console.log(deliveryDate.format('dddd, MMMM D')); */
 
 /*UPDATING THE PAGE: WE'VE RERUN THE CODE-WE'VE USED A FUNCTION [BELOW"immediatelly"] FOR THAT*/
 export function renderOrderSummary() {
@@ -161,6 +162,7 @@ export function renderOrderSummary() {
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
       removeFromCart(productId);
+     
 
       //2.updating
         //i.getting the element first
@@ -169,6 +171,9 @@ export function renderOrderSummary() {
       );
       //ii.then deleting the element
       container.remove();
+
+       //regenerating data
+      renderpaymentSummary();
     });
   }); 
 
@@ -180,6 +185,10 @@ export function renderOrderSummary() {
       updateDeliveryOption(productId, deliveryOptionId);
 
       renderOrderSummary();
+
+      renderpaymentSummary();
+
+
     });
   });
 
