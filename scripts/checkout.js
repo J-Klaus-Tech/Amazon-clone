@@ -1,6 +1,6 @@
 //save the data in js
 //importing cart from cart.js
-import { cart,removeFromCart } from '../data/cart.js';
+import { cart,removeFromCart,updateDeliveryOption } from '../data/cart.js';
 //importing products from cart.js
 import { products } from '../data/products.js';
 //importing utils/formatCurrency from money.js
@@ -132,7 +132,9 @@ function deliveryOptionsHTML(matchingProduct, cartItem) {
 
     
   html += `
-  <div class="delivery-option">
+  <div class="delivery-option js-delivery-option"
+  data-product-id = "${matchingProduct.id}"
+  data-delivery-option-id = "${deliveryOption.id}">
       <input type="radio"
       ${isChecked ? 'checked' : ''}
         class="delivery-option-input"
@@ -174,3 +176,11 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
   });
 }); 
 
+//event listener to the radio buttons
+document.querySelectorAll('.delivery-option').forEach((element) => {
+  element.addEventListener('click', () => {
+    //reminder:used shorthand property below
+    const {productId, deliveryOptionId} = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
+  });
+});

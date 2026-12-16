@@ -77,3 +77,19 @@ export function removeFromCart(productId) {
   saveToStorage();
 };
 
+//updating delivery options in the cart
+export function updateDeliveryOption(productId, deliveryOptionId) {
+    //checking if product is already in the array
+    let matchingItem;
+
+cart.forEach((cartItem) => {
+  if (productId === cartItem.productId) {
+    matchingItem = cartItem;
+  }
+  });
+
+  matchingItem.deliveryOptionId = deliveryOptionId;
+
+  //now, with the above[immediately on top] , we have to update local storage too
+  saveToStorage();
+};
