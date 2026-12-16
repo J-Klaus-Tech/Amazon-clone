@@ -2,13 +2,13 @@
 //importing cart from cart.js
 import { cart,removeFromCart,updateDeliveryOption } from '../../data/cart.js';
 //importing products from cart.js
-import { products } from '../../data/products.js';
+import { products, getProduct } from '../../data/products.js';
 //importing utils/formatCurrency from money.js
 import { formatCurrency } from '../utils/money.js';
 import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
-import { deliveryOptions } from '../../data/deliveryOptions.js';
+import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
 
 hello();
 //get dayjs()
@@ -37,24 +37,12 @@ export function renderOrderSummary() {
     const productId = cartItem.productId;
 
     //creating variable saving full product details
-    let matchingProduct;
-    //looping thru products array
-    products.forEach((product) => {
-      if (product.id === productId) {
-        matchingProduct = product;
-      }
-    });
-
+  const matchingProduct = getProduct(productId);
+   
     //getting full delivery option id to update Delivery date: [check html]
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => {
-      if (option.id === deliveryOptionId) {
-        deliveryOption = option;
-      }
-    });
+   const deliveryOption = getDeliveryOption(deliveryOptionId);
 
         //calling todays date
       const today = dayjs();
