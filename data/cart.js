@@ -1,10 +1,33 @@
-export let cart = [{
-  productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
-  quantity: 2
-}, {
-  productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
-  quantity: 1
-}];
+/* export let cart = JSON.parse(localStorage.getItem('cart')); */
+
+//This is an updated one, the top one had some errors
+
+export let cart;
+try {
+  cart = JSON.parse(localStorage.getItem('cart')) || null;
+} catch {
+  cart = null;
+}
+
+  /*::CODE ABOVE!!!::instaed of using default values, we now get our cart from local storage*/
+
+  
+//when we first open page, we now give local storage a default vallue :below:
+if (!cart){
+    cart = [{
+        productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+        quantity: 2
+      }, {
+        productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+        quantity: 1
+        }];
+};
+
+  
+//saving whats in the cart to local storage
+function saveToStorage(){ 
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
 
 //adding to cart function
 export function addToCart(productId) { 
@@ -25,7 +48,10 @@ cart.forEach((cartItem) => {
       productId: productId,
       quantity: 1
     });
-    }
+  }
+  
+  //saving/updating local storage everytime we update our page
+  saveToStorage();
 };
 
 //function with steps for removing a product from the page
@@ -42,6 +68,9 @@ export function removeFromCart(productId) {
 
 
   //now taking the updated new cart above and replacing the cart that was there before it. check above(top) them
-cart = newCart;
+  cart = newCart;
+  
+  //saving/updating local storage everytime we update our page
+  saveToStorage();
 };
 
