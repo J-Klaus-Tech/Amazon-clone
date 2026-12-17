@@ -10,23 +10,23 @@ class Cart {
     //This is an updated one, the top one had some errors
 
   cartItems;
-  localStorageKey;
+  #localStorageKey;//THE # MAKES THE LOCALSTORAGE PRIVATE
 
 
   constructor(localStorageKey) { 
 
-  this.localStorageKey = localStorageKey;
-  this.loadFromStorage();
+  this.#localStorageKey = localStorageKey;
+  this.#loadFromStorage();
 
   };
 
 
 
       //Just a function for loading from localStorage
-    loadFromStorage() {
+    #loadFromStorage() {
   
       try {
-        this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey)) || null;
+        this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) || null;
       } catch {
         this.cartItems = null;
       }
@@ -51,7 +51,7 @@ class Cart {
 
   //saving whats in the cart to local storage
     saveToStorage() {
-      localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+      localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
     }
 
 
