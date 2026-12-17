@@ -1,7 +1,7 @@
 /*testing with jasmine*/
-import { formatCurrency } from "../scripts/utils/money.js";
+import { formatCurrency } from "../../../scripts/utils/money.js";
 
-describe('TEST SUITE: format currency', () => {
+describe('TEST SUITE: Format currency', () => {
   /*test 1*/
     it('converts cents into dollars', () => {
       expect(formatCurrency(2095)).toEqual('20.95');

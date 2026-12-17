@@ -3,6 +3,13 @@
 //This is an updated one, the top one had some errors
 
 export let cart;
+
+//running the function below
+loadFromStorage();
+
+//Just a function for loading from localStorage
+export function loadFromStorage() {
+  
 try {
   cart = JSON.parse(localStorage.getItem('cart')) || null;
 } catch {
@@ -23,6 +30,8 @@ if (!cart){
       quantity: 1,
       deliveryOptionId: '2'
         }];
+};
+
 };
 
   
