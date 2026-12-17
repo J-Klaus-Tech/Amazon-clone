@@ -1,4 +1,4 @@
-import { formatCurrency } from "../scripts/utils/money.js";
+import { formatCurrency } from "../utils/money.js";
 
 /*
 2:TYPES OF TEST CASES
