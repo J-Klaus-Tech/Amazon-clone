@@ -4,6 +4,8 @@ import { addToCart } from "./cart.js";
 
 function Cart(localStorageKey) {
 
+  /*OBJECT*/
+
   //cart object
   const cart = {
 
@@ -126,11 +128,10 @@ function Cart(localStorageKey) {
 const cart = Cart('cart-oop');
 const businessCart = Cart('cart-business');
 
-//running the function below
+
+
 cart.loadFromStorage();
 
-
-//running the function below
 businessCart.loadFromStorage();
 
 
