@@ -102,3 +102,18 @@ cart.forEach((cartItem) => {
   //now, with the above[immediately on top] , we have to update local storage too
   saveToStorage();
 };
+
+
+
+export function loadCart(fun) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () => {
+    console.log('xhr.response');
+  
+    fun();
+      });
+
+  xhr.open('GET', 'https://supersimplebackend.dev/cart');
+  xhr.send();
+};
