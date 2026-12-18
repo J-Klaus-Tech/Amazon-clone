@@ -124,10 +124,15 @@ export function loadProductsFetch(){
       return new Product(productDetails);
       });
 
-      console.log('load products'); 
+    console.log('load products'); 
+    
+    //handling errors in promises
+  }).catch(() => {
+        console.log('Unexpected error. Please try again later.');
   });
   return promise;
 };
+
 /* loadProductsFetch().then(() => {
   console.log('next step');
 }); */
@@ -146,11 +151,25 @@ export function loadProducts(fun) {
     
     console.log('load products');
     fun();
-      });
+  });
+  
+
+/*
+EROR HANDLING
+  -When we're sending HTTP requests, we could get unexpected errors
+  -we usually set a separate callbacks just for errors
+*/
+
+  xhr.addEventListener('error', (error) => {
+    console.log('Unexpected error. Please try again later.');
+  });
+
+
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 };
+
 
 
 

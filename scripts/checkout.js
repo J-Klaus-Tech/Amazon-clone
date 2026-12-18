@@ -34,14 +34,27 @@ Await
 
 async function loadPage() { 
   
-  await loadProductsFetch();
+  //handling errors in async await
+  try {
+    //we can manually create an error with throw
+   // throw 'error1';
+      await loadProductsFetch();
 
   //2nd promise
-  await new Promise((resolve) => {
-    loadCart(() => {
-      resolve();
+    const value = await new Promise((resolve, reject) => {
+      //goes directly to catch
+      //throw 'error2';
+      loadCart(() => {
+        //reject('error3');
+      resolve('value3');
     });
   });
+    
+  } catch (error){
+    console.log('Unexpected error. Please try again later.');
+  }
+
+
 
   renderOrderSummary();
   renderpaymentSummary();
