@@ -6,7 +6,48 @@ import { loadCart } from '../data/cart.js';
 //import '../data/cart-class.js';
 //import '../data/backend-practise.js';
 
+/*
+ASYNC AWAIT
+  =>shortcut for promises
+    -makes a function return a promise. Basically wraps the promise into a function
 
+Await
+  =>let's write asynchronous code like normal code
+    -works as then in 'promise', just that IT IS USED NOW INSIDE ASYNC
+    NB: 
+      --we can only use await inside an async function.
+      --the closest function has to be async
+      example;
+
+        async function outerFunction() {
+        console.log('hello');
+
+        //we CAN'T use it here
+        function innerFunction() {
+        await loadProductsFetch();
+        }
+      }
+*/
+
+
+
+
+async function loadPage() { 
+  
+  await loadProductsFetch();
+
+  //2nd promise
+  await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    });
+  });
+
+  renderOrderSummary();
+  renderpaymentSummary();
+  
+};
+loadPage();
 
 /*
 PROMISES
@@ -21,7 +62,7 @@ Resolve
     -let us control when to go to the next step
   */
 
-Promise.all([
+/* Promise.all([
  //1st promise
   loadProductsFetch(),
 
@@ -36,7 +77,7 @@ Promise.all([
    console.log(values);
   renderOrderSummary();
   renderpaymentSummary();
-});
+}); */
 
 /* 
 new Promise((resolve) => {
