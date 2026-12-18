@@ -14,7 +14,6 @@ export function getProduct(productId) {
 }
 
 
-
 //producs
 class Product { 
   id;
@@ -68,6 +67,43 @@ class Clothing extends Product{
   }
 
 };
+
+/*
+//built in class
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+*/
+
+/* console.log(this);
+
+const object2 = {
+  a: 2,
+  b: this.a
+}; */
+/* 
+function logThis(){
+  console.log(this);
+}
+logThis();
+logThis.call('hello');
+
+this
+const object3 = {
+  method: () => {
+    console.log(this);
+}
+};
+object3.method();
+ */
+/*SUMMARY OF 'THIS'
+-1->Inside a method, "this" points to the outer object
+-2->Inside a function, "this = undefine"
+But we can change it
+-3-> Arrow functions do not change the vallue of "this"
+*/
+
+
 
 
 export const products = [
