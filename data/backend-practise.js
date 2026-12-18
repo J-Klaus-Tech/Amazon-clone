@@ -12,9 +12,9 @@ OPEN(a, b)
 
 open(a)-(what type of HTTP message to send )
     i;'GET'=> get some info from backend,
-    2;'POST'=> ,
-    3;'PUT'=> ,
-    4;'DELETE'=> ,
+    2;'POST'=> we want to create something(like an order). Let us send data to the backend,
+    3;'PUT'=> we want to update something,
+    4;'DELETE'=> we want to delete something,
 
 //open(b)-(where to send HTTP message) 
 
