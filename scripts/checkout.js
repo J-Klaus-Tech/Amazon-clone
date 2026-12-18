@@ -1,6 +1,6 @@
 import { renderOrderSummary } from './checkout/orderSummary.js';
 import { renderpaymentSummary } from './checkout/paymentSummary.js';
-import { loadProducts } from '../data/products.js';
+import { loadProducts, loadProductsFetch} from '../data/products.js';
 import { loadCart } from '../data/cart.js';
 //importing cart object from cart-oop
 //import '../data/cart-class.js';
@@ -22,14 +22,10 @@ Resolve
   */
 
 Promise.all([
+ //1st promise
+  loadProductsFetch(),
 
-  new Promise((resolve) => {
-  loadProducts(() => {
-    resolve('value1');
-  });
-
-  }),
-  
+  //2nd promise
   new Promise((resolve) => {
     loadCart(() => {
       resolve();
